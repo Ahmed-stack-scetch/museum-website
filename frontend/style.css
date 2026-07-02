@@ -1,0 +1,1062 @@
+/*
+ * MUSEUM OF EGYPT - COMPLETE STYLESHEET (style.css)
+ * Consolidated styles for Home, Login, Sign Up, and Booking pages.
+ */
+
+/* ==========================================================
+   1. GLOBAL STYLES & FONT
+   ========================================================== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Open Sans', sans-serif; 
+    background-color: #f4f4f4; 
+    color: #333;
+}
+
+/* Reusable Components (Logos, Headings, Buttons) */
+.header-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.logo-icon {
+    font-size: 20px;
+    color: #e0a359; /* Gold/Orange */
+    background-color: #fff4e5;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-right: 10px;
+}
+
+.museum-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e0a359;
+    margin: 0;
+}
+
+.main-heading {
+    font-size: 26px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: 700;
+    color: #333;
+}
+
+.tagline {
+    color: #666;
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 30px;
+    background-color: #e0a359; 
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.auth-button:hover {
+    background-color: #c99351; 
+}
+
+/* ==========================================================
+   2. UNIVERSAL NAVIGATION DASHBOARD STYLES
+   ========================================================== */
+.main-navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eee;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    position: sticky; 
+    top: 0;
+    z-index: 100; 
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+}
+
+.museum-name-link {
+    text-decoration: none;
+    font-size: 18px; 
+    font-weight: 700;
+    color: #e0a359;
+    margin: 0;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a:not(.auth-button-nav) {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover:not(.auth-button-nav) {
+    color: #e0a359; 
+}
+
+.auth-button-nav {
+    background-color: #e0a359;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.auth-button-nav:hover {
+    background-color: #c99351;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #e0a359;
+}
+
+/* ==========================================================
+   3. LOGIN/SIGNUP PAGE STYLES (BACKGROUND & CARD)
+   ========================================================== */
+
+.page-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; 
+    overflow: hidden; 
+}
+
+/* Background Blur Layer */
+.background-blur-layer {
+    position: absolute;
+    top: -10px; 
+    left: -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    z-index: 1; 
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    filter: blur(8px); 
+}
+
+.login-background {
+    background-image: url('images/bgimg.jpg'); 
+}
+
+.signup-background {
+    background-image: url('images/singupimg.jpg'); 
+}
+
+/* Overlay and Card Positioning */
+.page-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.2); 
+    z-index: 5; 
+}
+
+.auth-card {
+    position: relative; 
+    z-index: 10;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px; 
+    text-align: center;
+}
+
+.auth-form {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.auth-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box; 
+    font-size: 16px;
+    color: #333;
+}
+
+.input-group input:focus {
+    border-color: #e0a359;
+    outline: none;
+    box-shadow: 0 0 5px rgba(224, 163, 89, 0.5);
+}
+
+.footer-link-text {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-top: 15px;
+}
+
+.footer-link-text a {
+    color: #e0a359; 
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-link a {
+    color: #666;
+    font-weight: 400; 
+}
+
+/* Password Toggle Styles */
+.input-group.password-group {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%; 
+    right: 15px; 
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #666;
+    font-size: 16px;
+    user-select: none; 
+    transition: color 0.2s;
+}
+
+.toggle-password:hover {
+    color: #e0a359; 
+}
+
+.password-group input {
+    padding-right: 40px; 
+}
+
+/* ==========================================================
+   4. HOME PAGE HERO SECTION STYLES
+   ========================================================== */
+.hero-section {
+    position: relative;
+    height: 90vh; 
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-background-image {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images/egyptian-hieroglyphs-wall_23-2151617162.avif'); 
+    background-size: cover;
+    background-position: center 30%; 
+    z-index: 1;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45); 
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    color: white;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-title {
+    font-size: 56px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    line-height: 1.1;
+    color: #fff;
+}
+
+.hero-subtitle {
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 40px;
+    color: #eee;
+}
+
+.hero-cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.hero-cta-primary {
+    width: auto;
+    padding: 15px 30px;
+    font-size: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hero-cta-secondary {
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    font-size: 20px;
+    padding: 15px 30px;
+    border: 2px solid white;
+    border-radius: 6px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.hero-cta-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #e0a359;
+}
+
+/* Home Artifact Highlights Section */
+.home-artifact-highlights {
+    padding: 80px 20px;
+    background-color: #f8f8f8;
+}
+
+.content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.home-artifact-highlights h2, .exhibit-heading {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.home-artifact-highlights p {
+    font-size: 18px;
+    color: #666;
+    max-width: 900px;
+    margin: 0 auto 50px;
+}
+
+.artifact-highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+.artifact-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.artifact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.artifact-img {
+    width: 100%;
+    height: 250px; 
+    object-fit: cover;
+    display: block;
+}
+
+.card-text {
+    padding: 20px;
+    text-align: left;
+}
+
+.card-text h3 {
+    font-size: 20px;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.card-text p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.artifact-link {
+    display: inline-block;
+    color: #e0a359; 
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 2px solid #e0a359;
+    padding-bottom: 2px;
+}
+
+.artifact-link:hover {
+    color: #c99351;
+    border-bottom-color: #c99351;
+}
+
+/* ==========================================================
+   5. BOOKING PAGE HEADER & GALLERY STYLES (SHARED)
+   ========================================================== */
+
+.booking-header {
+    background-image: url('images/museump.webp'); 
+    background-position: top center;
+    background-size: cover;
+    padding: 80px 0 100px;
+    text-align: center;
+    position: relative;
+}
+
+.booking-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 50%);
+}
+
+.header-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #333;
+    margin-top: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Exhibit Showcase Gallery (Booking Page) */
+.exhibit-showcase-section {
+    padding: 60px 20px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.exhibit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+}
+
+.exhibit-item {
+    background-color: #ffffff;
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.item-image-container {
+    overflow: hidden;
+    height: 200px; 
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.exhibit-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: transform 0.5s;
+}
+
+.exhibit-item:hover .exhibit-img {
+    transform: scale(1.05);
+}
+
+.item-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 5px;
+}
+
+.item-description {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================
+   6. BOOKING FORM & SUMMARY STYLES
+   ========================================================== */
+
+.booking-content-area {
+    padding: 40px 20px;
+    background-color: #ffffff;
+}
+
+.booking-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    max-width: 1200px; 
+    margin: 0 auto;
+    text-align: left;
+}
+
+.visit-details-column {
+    padding-right: 20px;
+    border-right: 1px solid #eee;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.input-section {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.input-section .input-group {
+    flex: 1;
+}
+
+.input-label {
+    display: block;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.visit-details-column input[type="date"],
+.visit-details-column input[type="time"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+    color: #333;
+    font-family: inherit;
+}
+
+.ticket-types-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.ticket-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px dashed #e0a35940;
+}
+
+.ticket-label {
+    flex-grow: 1;
+}
+
+.type-name {
+    display: block;
+    font-weight: 700;
+    font-size: 16px;
+    color: #333;
+}
+
+.type-details {
+    font-size: 13px;
+    color: #888;
+    display: block;
+}
+
+.type-price {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e0a359;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.qty-btn {
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    color: #e0a359;
+    transition: background-color 0.2s;
+}
+
+.qty-btn:hover:not(:disabled) {
+    background-color: #fff4e5;
+}
+
+.qty-btn:disabled {
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+.quantity-control input[type="number"] {
+    width: 40px;
+    text-align: center;
+    border: none;
+    padding: 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    background-color: white;
+}
+
+.order-summary-column {
+    background-color: #f8f8f8; 
+    padding: 25px;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.summary-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.summary-item, .summary-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    padding: 8px 0;
+    color: #555;
+}
+
+.summary-divider {
+    border-top: 1px solid #ddd;
+    margin: 10px 0;
+}
+
+.final-total-row {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e0a359;
+    padding: 15px 0;
+}
+
+.item-amount {
+    font-weight: 700;
+}
+
+.proceed-button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+/* ==========================================================
+   7. UNIVERSAL FOOTER STYLES
+   ========================================================== */
+.main-footer {
+    background-color: #333;
+    color: #f4f4f4;
+    padding: 60px 20px;
+    font-size: 15px;
+}
+
+.footer-content-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    text-align: left;
+}
+
+.footer-column h4 {
+    font-size: 18px;
+    color: #e0a359; 
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.footer-info p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.museum-name-footer {
+    font-size: 20px;
+    color: #fff;
+    font-weight: 700;
+    margin: 0;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.footer-logo .logo-icon {
+    color: #333;
+    background-color: #e0a359;
+}
+
+.copyright {
+    font-size: 13px;
+    color: #999;
+    margin-top: 30px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column li {
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    color: #f4f4f4;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-column a:hover {
+    color: #e0a359;
+}
+
+/* Social Links */
+.social-links a {
+    font-size: 24px;
+    margin-right: 15px;
+    color: #e0a359;
+}
+
+.social-links a:hover {
+    color: #fff;
+}
+
+
+/* ==========================================================
+   8. MEDIA QUERIES (Responsiveness)
+   ========================================================== */
+
+/* Tablet & Smaller Desktop Styles */
+@media (max-width: 900px) {
+    /* Home Page Hero CTA */
+    .hero-title {
+        font-size: 40px;
+    }
+    .hero-subtitle {
+        font-size: 18px;
+    }
+    .hero-cta-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    .hero-cta-primary, .hero-cta-secondary {
+        width: 80%;
+    }
+    
+    /* Booking Grid */
+    .booking-grid {
+        grid-template-columns: 1fr; 
+    }
+    .visit-details-column {
+        border-right: none;
+        padding-right: 0;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+    }
+    .input-section {
+        flex-direction: column;
+    }
+    
+    /* Galleries/Highlights */
+    .exhibit-grid, .artifact-highlight-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 20px;
+    }
+    
+    /* Footer */
+    .footer-content-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .footer-info {
+        grid-column: span 2; 
+    }
+}
+
+/* Mobile Phone Styles */
+@media (max-width: 768px) {
+    /* Navbar Mobile Styles */
+    .main-navbar {
+        padding: 15px 20px;
+    }
+    .nav-links {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 60px; 
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 99;
+        padding: 10px 0;
+        text-align: center;
+    }
+    .nav-links.active {
+        display: flex; 
+    }
+    .nav-links li {
+        margin: 10px 0;
+        width: 100%;
+    }
+    .auth-link a {
+        display: block;
+        width: 80%;
+        margin: 10px auto;
+        text-align: center;
+    }
+    .menu-toggle {
+        display: block; 
+    }
+
+    /* Auth Card Mobile Styles */
+    .auth-card {
+        margin: 20px;
+        padding: 30px 20px;
+    }
+
+    /* Footer Mobile Styles */
+    .footer-content-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .footer-info {
+        grid-column: span 1;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #444;
+    }
+    .footer-logo {
+        justify-content: center;
+    }
+}
+
+/* Small Phone Styles */
+@media (max-width: 600px) {
+    .exhibit-grid, .artifact-highlight-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================================
+   9. EXHIBITS PAGE GALLERY STYLES (REVISED)
+   ========================================================== */
+
+/* Header remains similar to booking header */
+.exhibit-gallery-section {
+    padding: 60px 20px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Artifact Filters (Search Bar) */
+.artifact-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 50px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.artifact-search-input {
+    width: 350px;
+    max-width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.filter-button {
+    background-color: #f8f8f8;
+    color: #666;
+    border: 1px solid #ddd;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.filter-button:hover {
+    background-color: #e0a359;
+    color: white;
+    border-color: #e0a359;
+}
+
+/* Gallery Grid */
+.exhibit-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+}
+
+.artifact-gallery-item {
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.artifact-gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.artifact-img-gallery {
+    width: 100%;
+    height: 200px; 
+    object-fit: cover; 
+    display: block;
+}
+
+.item-details {
+    padding: 20px;
+}
+
+.item-meta {
+    font-size: 12px;
+    color: #e0a359;
+    font-weight: 600;
+    margin-bottom: 10px;
+    margin-top: -5px;
+}
+
+.item-description {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    height: 60px; /* Fixed height for consistency */
+    overflow: hidden;
+}
+
+.gallery-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #333;
+    color: white;
+    padding: 10px 0;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.gallery-button:hover {
+    background-color: #e0a359;
+}
+
+/* Responsive Exhibits Gallery */
+@media (max-width: 900px) {
+    .exhibit-gallery-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .artifact-filters {
+        flex-wrap: wrap;
+    }
+    .artifact-search-input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .exhibit-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    .filter-button {
+        flex-grow: 1;
+    }
+}

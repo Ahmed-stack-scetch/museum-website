@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tickets - Museum of Egypt</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-navbar">
+    <div class="nav-brand">
+        <span class="logo-icon">&#9650;</span>
+        <a href="booking.html" class="museum-name-link">Museum of Egypt</a>
+    </div>
+
+    <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    
+    <li><a href="booking.html">Book Tickets</a></li>
+    <li><a href="exhibits.html">Exhibits</a></li>
+    <li><a href="#">Contact</a></li>
+    <li class="auth-link">
+        <a href="login.html" class="auth-button-nav">Log In / Sign Up</a>
+    </li>
+</ul>
+    
+    <button class="menu-toggle" aria-label="Toggle navigation menu">
+        &#9776;
+    </button>
+</nav>
+    <header class="booking-header">
+       
+        <h1 class="header-title">Book Tickets</h1>
+    </header>
+
+    <div class="exhibit-showcase-section">
+        <h2 class="exhibit-heading">Explore Our Ancient Wonders</h2>
+
+        <div class="exhibit-grid">
+            
+            <div class="exhibit-item">
+                <div class="item-image-container">
+                    <img src="images/tutimg.jpg" alt="Mask of Tutankhamun" class="exhibit-img">
+                </div>
+                <h3 class="item-title">Mask of Tutankhamun</h3>
+                <p class="item-description">
+                    The iconic death mask of the 18th Dynasty pharaoh, Tutankhamun, discovered in 1925 and considered the pinnacle of Egyptian artistry and funerary beliefs.
+                </p>
+            </div>
+
+            <div class="exhibit-item">
+                <div class="item-image-container">
+                    <img src="images/roseetastone.jpg" alt="The Rosetta Stone" class="exhibit-img">
+                </div>
+                <h3 class="item-title">The Rosetta Stone</h3>
+                <p class="item-description">
+                    A key to deciphering Egyptian hieroglyphs, this stone tablet dating from 196 BC unlocked millennia of history. 
+                </p>
+            </div>
+
+            <div class="exhibit-item">
+                <div class="item-image-container">
+                    <img src="images/canopic-jars.jpg" alt="Canopic Jars" class="exhibit-img">
+                </div>
+                <h3 class="item-title">Canopic Jars</h3>
+                <p class="item-description">
+                    Jars used during the mummification process, these represent one of the four Sons of Horus, protecting the internal organs.
+                </p>
+            </div>
+
+            <div class="exhibit-item">
+                <div class="item-image-container">
+                    <img src="images/nefertiti.jpg" alt="Bust of Nefertiti" class="exhibit-img">
+                </div>
+                <h3 class="item-title">Bust of Nefertiti</h3>
+                <p class="item-description">
+                    The beautifully carved and painted bust portrays Queen Nefertiti, renowned for its artistic mastery and preserved beauty.
+                </p>
+            </div>
+
+            <div class="exhibit-item">
+                <div class="item-image-container">
+                    <img src="images/king.jpg" alt="Statue of Khafre Enthroned" class="exhibit-img">
+                </div>
+                <h3 class="item-title">Statue of Khafre Enthroned</h3>
+                <p class="item-description">
+                    A life-sized statue despite Pharaoh Khafre seated on a throne, embodying royal power and grace, symbolizing divine kingship and eternal power.
+                </p>
+            </div>
+
+            <div class="exhibit-item">
+                <div class="item-image-container">
+                    <img src="images/bookofthedead.jpg" alt="The Book of the Dead" class="exhibit-img">
+                </div>
+                <h3 class="item-title">The Book of the Dead</h3>
+                <p class="item-description">
+                    An ancient Egyptian funerary text consisting of spells and magical formulas to guide the deceased through the underworld and into the afterlife.
+                </p>
+            </div>
+            
+        </div>
+    </div>
+
+
+    <div class="booking-content-area">
+        <div class="booking-grid">
+            
+            <div class="visit-details-column">
+                <h2 class="section-title">Select Your Visit Details</h2>
+                
+                <form id="ticket-booking-form">
+                    <div class="input-section">
+                        <div class="input-group">
+                            <label for="visit-date" class="input-label">Visit Date</label>
+                            <input type="date" id="visit-date" value="2025-12-11">
+                        </div>
+                        <div class="input-group">
+                            <label for="visit-time" class="input-label">Time Slot</label>
+                            <input type="time" id="visit-time" value="10:00">
+                        </div>
+                    </div>
+
+                    <h3 class="ticket-types-title">Ticket Types</h3>
+
+                    <div class="ticket-row" data-price="25.00">
+                        <div class="ticket-label">
+                            <span class="type-name">Adult</span>
+                            <span class="type-details">18+ years</span>
+                            <span class="type-price">$25.00</span>
+                        </div>
+                        <div class="quantity-control">
+                            <button type="button" class="qty-btn minus-btn" data-target="adult" disabled>-</button>
+                            <input type="number" id="adult-qty" name="adult" value="1" min="0" data-price="25.00" readonly>
+                            <button type="button" class="qty-btn plus-btn" data-target="adult">+</button>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row" data-price="10.00">
+                        <div class="ticket-label">
+                            <span class="type-name">Child</span>
+                            <span class="type-details">6-17 years</span>
+                            <span class="type-price">$10.00</span>
+                        </div>
+                        <div class="quantity-control">
+                            <button type="button" class="qty-btn minus-btn" data-target="child" disabled>-</button>
+                            <input type="number" id="child-qty" name="child" value="0" min="0" data-price="10.00" readonly>
+                            <button type="button" class="qty-btn plus-btn" data-target="child">+</button>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row" data-price="12.00">
+                        <div class="ticket-label">
+                            <span class="type-name">Senior</span>
+                            <span class="type-details">65+ years</span>
+                            <span class="type-price">$12.00</span>
+                        </div>
+                        <div class="quantity-control">
+                            <button type="button" class="qty-btn minus-btn" data-target="senior" disabled>-</button>
+                            <input type="number" id="senior-qty" name="senior" value="0" min="0" data-price="12.00" readonly>
+                            <button type="button" class="qty-btn plus-btn" data-target="senior">+</button>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row" data-price="12.00">
+                        <div class="ticket-label">
+                            <span class="type-name">Student</span>
+                            <span class="type-details">Valid ID required</span>
+                            <span class="type-price">$12.00</span>
+                        </div>
+                        <div class="quantity-control">
+                            <button type="button" class="qty-btn minus-btn" data-target="student" disabled>-</button>
+                            <input type="number" id="student-qty" name="student" value="0" min="0" data-price="12.00" readonly>
+                            <button type="button" class="qty-btn plus-btn" data-target="student">+</button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="order-summary-column">
+                <h2 class="summary-title">Order Summary</h2>
+                
+                <div id="summary-items">
+                    <div class="summary-item" id="summary-adult">
+                        <span>Adult (1)</span>
+                        <span class="item-amount">$25.00</span>
+                    </div>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-total-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal-amount" class="item-amount">$25.00</span>
+                </div>
+                
+                <div class="summary-total-row final-total-row">
+                    <span>Total</span>
+                    <span id="grand-total-amount" class="item-amount">$27.00</span>
+                </div>
+                
+                <button type="submit" class="auth-button proceed-button">
+                    Proceed to Payment
+                </button>
+
+            </div>
+            
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
